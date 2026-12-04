@@ -1,0 +1,15 @@
+{
+  "data": [
+    {
+      "date_start": "2026-11-20", "date_stop": "2026-11-20",
+      "age": "18-24", "gender": "female",
+      "spend": "1.92", "impressions": "2804", "clicks": "51",
+      "actions": [{ "action_type": "omni_app_install", "value": "6" }]
+    },
+    {
+      "date_start": "2026-11-20", "date_stop": "2026-11-20",
+      "age": "25-34", "gender": "male",
+      "spend": "1.10", "impressions": "1990", "clicks": "30"
+    }
+  ]
+}

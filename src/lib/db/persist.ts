@@ -17,6 +17,12 @@ import type {
 import type { ListingRecord } from "@/lib/collectors/listing";
 import type { SocialSnapshot } from "@/lib/collectors/social";
 import type {
+  AdBreakdownDay,
+  AdDay,
+  AdDetails,
+  AdIdentity,
+} from "@/lib/collectors/meta-ads";
+import type {
   InstagramDemographic,
   InstagramPost,
   InstagramStory,
@@ -900,4 +906,107 @@ export async function saveTelegramTurns(
     })),
   );
   if (error) throw new Error(`saveTelegramTurns: ${error.message}`);
+}
+
+// ---------------------------------------------------------------------------
+// Meta ads
+// ---------------------------------------------------------------------------
+
+/**
+ * Name each ad and its campaign, from the insights rows.
+ *
+ * Must run before saveMetaAdsDaily: daily rows reference meta_ads, and an ad
+ * seen for the first time today has no parent row until this lands. Sets only
+ * the naming columns, so the status and thumbnail written by
+ * saveMetaAdDetails survive it.
+ */
+export async function saveMetaAds(ads: AdIdentity[], accountId: string): Promise<number> {
+  if (ads.length === 0) return 0;
+  const collectedAt = new Date().toISOString();
+
+  const rows = ads.map((ad) => ({
+    ad_id: ad.adId,
+    account_id: accountId,
+    name: ad.name,
+    campaign_id: ad.campaignId,
+    campaign_name: ad.campaignName,
+    adset_id: ad.adsetId,
+    adset_name: ad.adsetName,
+    collected_at: collectedAt,
+  }));
+
+  const { error } = await serviceClient().from("meta_ads").upsert(rows, { onConflict: "ad_id" });
+  if (error) throw new Error(`saveMetaAds: ${error.message}`);
+  return rows.length;
+}
+
+/** Status, thumbnail and creation time, from the ads list. */
+export async function saveMetaAdDetails(ads: AdDetails[], accountId: string): Promise<number> {
+  if (ads.length === 0) return 0;
+  const collectedAt = new Date().toISOString();
+
+  const rows = ads.map((ad) => ({
+    ad_id: ad.adId,
+    account_id: accountId,
+    name: ad.name,
+    status: ad.status,
+    thumbnail_url: ad.thumbnailUrl,
+    created_at: ad.createdAt,
+    collected_at: collectedAt,
+  }));
+
+  const { error } = await serviceClient().from("meta_ads").upsert(rows, { onConflict: "ad_id" });
+  if (error) throw new Error(`saveMetaAdDetails: ${error.message}`);
+  return rows.length;
+}
+
+export async function saveMetaAdsDaily(days: AdDay[]): Promise<number> {
+  if (days.length === 0) return 0;
+  const collectedAt = new Date().toISOString();
+
+  const rows = days.map((day) => ({
+    ad_id: day.adId,
+    date: day.date,
+    spend: day.spend,
+    impressions: day.impressions,
+    reach: day.reach,
+    clicks: day.clicks,
+    link_clicks: day.linkClicks,
+    installs: day.installs,
+    video_plays_3s: day.videoPlays3s,
+    thruplays: day.thruplays,
+    video_p25: day.videoP25,
+    video_p50: day.videoP50,
+    video_p75: day.videoP75,
+    video_p100: day.videoP100,
+    collected_at: collectedAt,
+  }));
+
+  const { error } = await serviceClient()
+    .from("meta_ads_daily")
+    .upsert(rows, { onConflict: "ad_id,date" });
+  if (error) throw new Error(`saveMetaAdsDaily: ${error.message}`);
+  return rows.length;
+}
+
+export async function saveMetaAdBreakdowns(rows: AdBreakdownDay[]): Promise<number> {
+  if (rows.length === 0) return 0;
+  const collectedAt = new Date().toISOString();
+
+  const payload = rows.map((row) => ({
+    date: row.date,
+    breakdown: row.breakdown,
+    bucket: row.bucket,
+    spend: row.spend,
+    impressions: row.impressions,
+    clicks: row.clicks,
+    installs: row.installs,
+    collected_at: collectedAt,
+  }));
+
+  const { error } = await serviceClient()
+    .from("meta_ads_breakdown_daily")
+    .upsert(payload, { onConflict: "date,breakdown,bucket" });
+  if (error) throw new Error(`saveMetaAdBreakdowns: ${error.message}`);
+  return payload.length;
 }

@@ -87,6 +87,17 @@ describe("canSee", () => {
     expect(canSee("it", "/comments")).toBe(false);
   });
 
+  it("shows ad spend to the CEO and marketing only", () => {
+    // Spend is money, so the rule is per role rather than left to the fallback.
+    expect(canSee("ceo", "/ads")).toBe(true);
+    expect(canSee("marketing", "/ads")).toBe(true);
+    expect(canSee("product", "/ads")).toBe(false);
+    expect(canSee("it", "/ads")).toBe(false);
+    expect(canSee("marketing", "/ads-export")).toBe(false);
+    expect(navFor("marketing").some((item) => item.href === "/ads")).toBe(true);
+    expect(navFor("product").some((item) => item.href === "/ads")).toBe(false);
+  });
+
   it("denies an unknown page to everyone except the CEO", () => {
     // Fails closed: a page added later is invisible until it is granted.
     expect(canSee("marketing", "/payroll")).toBe(false);

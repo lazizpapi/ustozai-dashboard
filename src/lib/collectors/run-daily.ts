@@ -55,8 +55,25 @@ import {
   saveReviews,
   saveSuggestions,
   type SuggestionBatch,
+  saveMetaAdBreakdowns,
+  saveMetaAdDetails,
+  saveMetaAds,
+  saveMetaAdsDaily,
 } from "@/lib/db/persist";
-import { analyticsRequestId, ascEnv, ascConfigProblem } from "@/lib/env";
+import {
+  analyticsRequestId,
+  ascEnv,
+  ascConfigProblem,
+  metaAdsEnv,
+  metaAdsProblem,
+} from "@/lib/env";
+import {
+  AD_BREAKDOWNS,
+  fetchAdBreakdown,
+  fetchAdInsights,
+  fetchAds,
+  type AdBreakdownDay,
+} from "./meta-ads";
 import {
   ESCALATE_WHEN_DAYS_LEFT,
   daysUntilExpiry,
@@ -80,6 +97,9 @@ export interface DailySummary {
   iosDownloadsAvailable: boolean;
   failures: string[];
 }
+
+/** How many days, ending yesterday, each run re-reads from Meta ads. */
+const META_ADS_REREAD_DAYS = 10;
 
 export async function runDaily(): Promise<DailySummary> {
   const capturedAt = hourBucket();
@@ -244,6 +264,44 @@ export async function runDaily(): Promise<DailySummary> {
     ? await step("instagram:demographics", () => fetchInstagramDemographics(igToken.accessToken))
     : skipped("instagram:demographics", "no token configured");
 
+  /*
+   * Meta ads. The last ten days, ending yesterday, on every run: Meta keeps
+   * attributing installs to a day for days after it ends, and a run that
+   * failed leaves a hole the next one fills.
+   */
+  const metaAds = metaAdsEnv();
+  const metaAdsSkip = metaAdsProblem() ?? "Meta ads are not configured";
+  const metaUntil = new Date(startOfUtcDay(new Date()).getTime() - 86_400_000);
+  const metaSince = new Date(metaUntil.getTime() - (META_ADS_REREAD_DAYS - 1) * 86_400_000);
+
+  const metaAdsDailyStep = metaAds
+    ? await step("meta-ads:daily", () =>
+        fetchAdInsights(metaAds.token, metaAds.accountId, metaSince, metaUntil),
+      )
+    : skipped("meta-ads:daily", metaAdsSkip);
+
+  const metaAdsListStep = metaAds
+    ? await step("meta-ads:ads", () => fetchAds(metaAds.token, metaAds.accountId))
+    : skipped("meta-ads:ads", metaAdsSkip);
+
+  const metaAdsBreakdownStep = metaAds
+    ? await step("meta-ads:breakdowns", async () => {
+        const rows: AdBreakdownDay[] = [];
+        for (const breakdown of AD_BREAKDOWNS) {
+          rows.push(
+            ...(await fetchAdBreakdown(
+              metaAds.token,
+              metaAds.accountId,
+              breakdown,
+              metaSince,
+              metaUntil,
+            )),
+          );
+        }
+        return rows;
+      })
+    : skipped("meta-ads:breakdowns", metaAdsSkip);
+
   const keywordRanks = values(keywordSteps);
   const reviews: Review[] = reviewStep.value ?? [];
 
@@ -271,6 +329,15 @@ export async function runDaily(): Promise<DailySummary> {
       return saved;
     })(),
     saveInstagramDemographics(instagramDemographics, today),
+    // Sequential: daily rows reference meta_ads, so the ads are named first.
+    (async () => {
+      const insights = metaAdsDailyStep.value;
+      if (!insights || !metaAds) return 0;
+      await saveMetaAds(insights.ads, metaAds.accountId);
+      return saveMetaAdsDaily(insights.days);
+    })(),
+    metaAds ? saveMetaAdDetails(metaAdsListStep.value ?? [], metaAds.accountId) : Promise.resolve(0),
+    saveMetaAdBreakdowns(metaAdsBreakdownStep.value ?? []),
   ]);
 
   const newReviews =
@@ -285,6 +352,9 @@ export async function runDaily(): Promise<DailySummary> {
     "persist:instagram_daily",
     "persist:instagram_posts",
     "persist:instagram_demographics",
+    "persist:meta_ads_daily",
+    "persist:meta_ads",
+    "persist:meta_ads_breakdowns",
   ];
   const writeOutcomes = writes.map((result, index) =>
     result.status === "rejected"
@@ -312,6 +382,9 @@ export async function runDaily(): Promise<DailySummary> {
       instagramDailyStep,
       instagramPostsStep,
       instagramDemographicsStep,
+      metaAdsDailyStep,
+      metaAdsListStep,
+      metaAdsBreakdownStep,
     ]),
     ...writeOutcomes,
   ];

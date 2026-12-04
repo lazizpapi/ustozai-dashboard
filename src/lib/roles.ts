@@ -54,6 +54,7 @@ const SECTIONS: Record<Exclude<Role, "ceo">, NavItem[]> = {
     { href: "/market", label: "Market" },
     { href: "/keywords", label: "Keywords" },
     { href: "/comments", label: "Comments" },
+    { href: "/ads", label: "Ads" },
   ],
   product: [
     { href: "/downloads", label: "Downloads" },
@@ -81,6 +82,7 @@ const ALL: NavItem[] = [
   { href: "/keywords", label: "Keywords" },
   { href: "/reviews", label: "Reviews" },
   { href: "/comments", label: "Comments" },
+  { href: "/ads", label: "Ads" },
   { href: "/calls", label: "Calls" },
   JARVIS,
 ];

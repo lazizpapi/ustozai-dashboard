@@ -1,0 +1,10 @@
+{
+  "data": [
+    {
+      "date_start": "2026-11-20", "date_stop": "2026-11-20",
+      "publisher_platform": "instagram", "platform_position": "instagram_reels",
+      "spend": "2.50", "impressions": "3900", "clicks": "70",
+      "actions": [{ "action_type": "mobile_app_install", "value": "8" }]
+    }
+  ]
+}

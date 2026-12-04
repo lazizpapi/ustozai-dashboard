@@ -1,0 +1,67 @@
+{
+  "data": [
+    {
+      "ad_id": "120230000000000001",
+      "ad_name": "Reel 07 - teacher explains",
+      "adset_id": "120230000000000101",
+      "adset_name": "UZ 18-34 broad",
+      "campaign_id": "120230000000001001",
+      "campaign_name": "App installs - November",
+      "date_start": "2026-11-20",
+      "date_stop": "2026-11-20",
+      "spend": "3.41",
+      "impressions": "5120",
+      "reach": "4380",
+      "clicks": "96",
+      "inline_link_clicks": "71",
+      "actions": [
+        { "action_type": "video_view", "value": "1830" },
+        { "action_type": "link_click", "value": "71" },
+        { "action_type": "mobile_app_install", "value": "9" },
+        { "action_type": "omni_app_install", "value": "11" }
+      ],
+      "video_thruplay_watched_actions": [{ "action_type": "video_view", "value": "640" }],
+      "video_p25_watched_actions": [{ "action_type": "video_view", "value": "1210" }],
+      "video_p50_watched_actions": [{ "action_type": "video_view", "value": "802" }],
+      "video_p75_watched_actions": [{ "action_type": "video_view", "value": "533" }],
+      "video_p100_watched_actions": [{ "action_type": "video_view", "value": "310" }]
+    },
+    {
+      "ad_id": "120230000000000002",
+      "ad_name": "Static - price card",
+      "adset_id": "120230000000000101",
+      "adset_name": "UZ 18-34 broad",
+      "campaign_id": "120230000000001001",
+      "campaign_name": "App installs - November",
+      "date_start": "2026-11-20",
+      "date_stop": "2026-11-20",
+      "spend": "0.87",
+      "impressions": "1402",
+      "reach": "1350",
+      "clicks": "12",
+      "inline_link_clicks": "8"
+    },
+    {
+      "ad_id": "120230000000000001",
+      "ad_name": "Reel 07 - teacher explains",
+      "adset_id": "120230000000000101",
+      "adset_name": "UZ 18-34 broad",
+      "campaign_id": "120230000000001001",
+      "campaign_name": "App installs - November",
+      "date_start": "2026-11-21",
+      "date_stop": "2026-11-21",
+      "spend": "4",
+      "impressions": "6011",
+      "reach": "5022",
+      "clicks": "110",
+      "inline_link_clicks": "80",
+      "actions": [
+        { "action_type": "video_view", "value": "2010" },
+        { "action_type": "mobile_app_install", "value": "7" }
+      ]
+    }
+  ],
+  "paging": {
+    "cursors": { "before": "MAZDZD", "after": "MgZDZD" }
+  }
+}

@@ -26,6 +26,7 @@ import {
   fetchInstagramStories,
   fetchInstagramTotals,
 } from "./instagram";
+import { fetchAdAccount, fetchAdInsights, fetchAds } from "./meta-ads";
 import { ParseError } from "./types";
 
 const TIMEOUT = 45_000;
@@ -219,6 +220,57 @@ describe("live Instagram", () => {
       // An empty list is the ordinary answer for most hours of the day, so the
       // assertion is about the shape rather than the count.
       await expect(fetchInstagramStories(token!)).resolves.toBeInstanceOf(Array);
+    },
+    TIMEOUT,
+  );
+});
+
+/**
+ * Meta ads, skipped without a system user token.
+ *
+ *   META_ADS_ACCESS_TOKEN=... META_ADS_ACCOUNT_ID=... npm run test:live
+ *
+ * The first run is also the moment to replace the hand-built fixtures in
+ * __fixtures__/meta-ads-*.json with real responses. Prints counts only.
+ */
+describe("live Meta ads", () => {
+  const token = process.env.META_ADS_ACCESS_TOKEN?.trim();
+  const accountId = process.env.META_ADS_ACCOUNT_ID?.trim().replace(/^act_/, "");
+  const withToken = token && accountId ? it : it.skip;
+
+  withToken(
+    "reads the ad account with a bearer header",
+    async () => {
+      const account = await fetchAdAccount(token!, accountId!);
+
+      console.log(`account ${account.name}, ${account.currency}, ${account.timezone}`);
+      expect(account.currency).toMatch(/^[A-Z]{3}$/);
+    },
+    TIMEOUT,
+  );
+
+  withToken(
+    "serves ad level days for the last month, with installs in a known action type",
+    async () => {
+      const until = new Date(Date.now() - 86_400_000);
+      const since = new Date(until.getTime() - 29 * 86_400_000);
+      const { days, ads } = await fetchAdInsights(token!, accountId!, since, until);
+      const installs = days.reduce((sum, d) => sum + d.installs, 0);
+      const spend = days.reduce((sum, d) => sum + d.spend, 0);
+
+      console.log(`${days.length} ad-days, ${ads.length} ads, spend ${spend.toFixed(2)}, ${installs} installs`);
+      expect(days.every((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.date))).toBe(true);
+    },
+    TIMEOUT,
+  );
+
+  withToken(
+    "lists the account's ads",
+    async () => {
+      const ads = await fetchAds(token!, accountId!);
+
+      console.log(`${ads.length} ads listed`);
+      expect(ads.every((ad) => ad.adId.length > 0)).toBe(true);
     },
     TIMEOUT,
   );

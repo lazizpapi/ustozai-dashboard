@@ -124,6 +124,22 @@ const commentBotSchema = z.object({
   COMMENT_BOT_TOKEN: z.string().min(10),
 });
 
+/**
+ * Meta ads, read through a system user's token.
+ *
+ * Plain env rather than integration_tokens: a system user token is issued
+ * without an expiry and never rotates, so there is nothing for the database to
+ * keep current. The account id is the number Ads Manager shows, without act_.
+ */
+const metaAdsSchema = z.object({
+  META_ADS_ACCESS_TOKEN: z.string().trim().min(20),
+  META_ADS_ACCOUNT_ID: z
+    .string()
+    .trim()
+    .transform((value) => value.replace(/^act_/, ""))
+    .pipe(z.string().regex(/^\d+$/, "must be the numeric ad account id")),
+});
+
 const telegramSchema = z.object({
   TELEGRAM_BOT_TOKEN: z.string().min(20),
   TELEGRAM_CHAT_ID: z.string().min(1),
@@ -243,6 +259,30 @@ export function commentBotProblem(): string | null {
 /** Human-readable reason the iOS download panels are dormant, for the UI. */
 export function ascConfigProblem(): string | null {
   const parsed = ascSchema.safeParse(process.env);
+  if (parsed.success) return null;
+  return parsed.error.issues
+    .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
+    .join("; ");
+}
+
+export interface MetaAdsConfig {
+  token: string;
+  accountId: string;
+}
+
+/** Null when unconfigured. The ads collectors record a skip, the run passes. */
+export function metaAdsEnv(): MetaAdsConfig | null {
+  const parsed = metaAdsSchema.safeParse(process.env);
+  if (!parsed.success) return null;
+  return {
+    token: parsed.data.META_ADS_ACCESS_TOKEN,
+    accountId: parsed.data.META_ADS_ACCOUNT_ID,
+  };
+}
+
+/** Why the ads collectors and page are dormant. Names fields, never values. */
+export function metaAdsProblem(): string | null {
+  const parsed = metaAdsSchema.safeParse(process.env);
   if (parsed.success) return null;
   return parsed.error.issues
     .map((issue) => `${issue.path.join(".")}: ${issue.message}`)

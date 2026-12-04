@@ -1,5 +1,6 @@
 import "server-only";
 
+import { summariseAds, type AdInfo, type AdsReport } from "@/lib/ads";
 import { serviceClient } from "./client";
 import {
   ANDROID_PACKAGE,
@@ -2911,3 +2912,180 @@ export async function recentJarvisCalls(limit = 100): Promise<JarvisCallRow[]> {
   }));
 }
 
+
+// ---------------------------------------------------------------------------
+// Meta ads. CEO and Marketing only: the /ads page is the one caller, and it is
+// gated in src/lib/roles.ts. Nothing here is offered to the chat, the digest or
+// Jarvis.
+// ---------------------------------------------------------------------------
+
+export type AdsBreakdown = "age_gender" | "region" | "placement";
+
+export interface AdsAudienceRow {
+  bucket: string;
+  spend: number;
+  impressions: number;
+  clicks: number;
+  installs: number;
+}
+
+export interface AdsPage {
+  report: AdsReport;
+  /** Spend by bucket over the report's window, biggest first. */
+  audience: Record<AdsBreakdown, AdsAudienceRow[]>;
+  /**
+   * When Meta was last read successfully, daily run or backfill. Null when it
+   * never has been. This, not the newest row, says whether the copy is
+   * current: a paused account sends no rows and is still up to date.
+   */
+  lastReadAt: string | null;
+  /** Hours since lastReadAt, null when never read. */
+  hoursSinceRead: number | null;
+}
+
+/** The window's first day, `days - 1` before its last. */
+const daysBefore = (date: string, days: number): string =>
+  new Date(Date.parse(`${date}T00:00:00Z`) - days * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+
+export async function adsPage(days: number): Promise<AdsPage> {
+  const now = Date.now();
+  // Meta's figures end at yesterday at best. Ending the window there, rather
+  // than on the newest row, keeps it in place while the ads are paused.
+  const endDate = new Date(now - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  // The window and the one before it, which the tiles compare against.
+  const since = daysBefore(endDate, 2 * days - 1);
+  const start = daysBefore(endDate, days - 1);
+
+  const [dayRows, adRows, lastRun, breakdownRows] = await Promise.all([
+    fetchAllPages<{
+      ad_id: string;
+      date: string;
+      spend: number | string;
+      impressions: number | null;
+      clicks: number | null;
+      link_clicks: number | null;
+      installs: number;
+      video_plays_3s: number | null;
+      video_p100: number | null;
+    }>(
+      (from, to) =>
+        serviceClient()
+          .from("meta_ads_daily")
+          .select(
+            "ad_id, date, spend, impressions, clicks, link_clicks, installs, video_plays_3s, video_p100",
+          )
+          .gte("date", since)
+          .lte("date", endDate)
+          .order("date", { ascending: true })
+          .range(from, to),
+      "adsPage(daily)",
+    ),
+    fetchAllPages<{
+      ad_id: string;
+      name: string | null;
+      campaign_name: string | null;
+      thumbnail_url: string | null;
+      status: string | null;
+    }>(
+      (from, to) =>
+        serviceClient()
+          .from("meta_ads")
+          .select("ad_id, name, campaign_name, thumbnail_url, status")
+          .order("ad_id", { ascending: true })
+          .range(from, to),
+      "adsPage(ads)",
+    ),
+    serviceClient()
+      .from("collector_runs")
+      .select("ran_at")
+      .in("source", ["meta-ads:daily", "meta-ads-backfill"])
+      .eq("status", "ok")
+      .order("ran_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    fetchAllPages<{
+      breakdown: AdsBreakdown;
+      bucket: string;
+      spend: number | string;
+      impressions: number | null;
+      clicks: number | null;
+      installs: number;
+    }>(
+      (from, to) =>
+        serviceClient()
+          .from("meta_ads_breakdown_daily")
+          .select("breakdown, bucket, spend, impressions, clicks, installs")
+          .gte("date", start)
+          .lte("date", endDate)
+          .order("date", { ascending: true })
+          .range(from, to),
+      "adsPage(breakdowns)",
+    ),
+  ]);
+  if (lastRun.error) throw new Error(`adsPage(runs): ${lastRun.error.message}`);
+
+  const ads = new Map<string, AdInfo>(
+    adRows.map((row) => [
+      row.ad_id,
+      {
+        name: row.name,
+        campaignName: row.campaign_name,
+        thumbnailUrl: row.thumbnail_url,
+        status: row.status,
+      },
+    ]),
+  );
+
+  const report = summariseAds(
+    dayRows.map((row) => ({
+      adId: row.ad_id,
+      date: row.date,
+      // numeric arrives as a string from PostgREST.
+      spend: Number(row.spend),
+      impressions: row.impressions,
+      clicks: row.clicks,
+      linkClicks: row.link_clicks,
+      installs: row.installs,
+      videoPlays3s: row.video_plays_3s,
+      videoP100: row.video_p100,
+    })),
+    ads,
+    days,
+    endDate,
+  );
+
+  const audience: Record<AdsBreakdown, AdsAudienceRow[]> = {
+    age_gender: [],
+    region: [],
+    placement: [],
+  };
+  const buckets = new Map<string, AdsAudienceRow & { breakdown: AdsBreakdown }>();
+  for (const row of breakdownRows) {
+    const key = `${row.breakdown}\u0000${row.bucket}`;
+    const entry = buckets.get(key) ?? {
+      breakdown: row.breakdown,
+      bucket: row.bucket,
+      spend: 0,
+      impressions: 0,
+      clicks: 0,
+      installs: 0,
+    };
+    entry.spend = Math.round((entry.spend + Number(row.spend)) * 100) / 100;
+    entry.impressions += row.impressions ?? 0;
+    entry.clicks += row.clicks ?? 0;
+    entry.installs += row.installs;
+    buckets.set(key, entry);
+  }
+  for (const { breakdown, ...row } of buckets.values()) audience[breakdown]?.push(row);
+  for (const rows of Object.values(audience)) rows.sort((a, b) => b.spend - a.spend);
+
+  const lastReadAt = (lastRun.data?.ran_at as string | undefined) ?? null;
+  return {
+    report,
+    audience,
+    lastReadAt,
+    hoursSinceRead: lastReadAt === null ? null : (now - Date.parse(lastReadAt)) / 3_600_000,
+  };
+}
