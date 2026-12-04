@@ -147,7 +147,7 @@ export function RankChart({
           />
           {snapToWindow(markers, data.map((point) => point.capturedAt)).map((marker) => (
             <ReferenceLine
-              key={`${marker.platform}-${marker.version}`}
+              key={`${marker.platform}-${marker.version}-${marker.at}`}
               x={marker.at}
               stroke="var(--chart-line-secondary)"
               strokeDasharray="3 3"

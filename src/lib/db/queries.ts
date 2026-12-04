@@ -1047,6 +1047,12 @@ export interface ReleaseMarker {
  * Rows may arrive in any order and are sorted here. A version going backwards
  * still counts: a rolled-back build is a release, and one worth seeing on a
  * chart more than most.
+ *
+ * A day is judged by the version it ended on, the same rule collapseSameDay
+ * applies to the listing pages. Apple's CDN nodes disagree for hours while a
+ * build rolls out, and reading every flip as a release stacked "2.3.0, 2.2.9,
+ * 2.3.0, 2.2.9, 2.3.0" on a single day of the rank chart. A day that flickered
+ * and ended where it started shipped nothing, and gets no line.
  */
 export function releaseMarkers(
   rows: { platform: string; version: string | null; detectedAt: string }[],
@@ -1054,6 +1060,8 @@ export function releaseMarkers(
   const byPlatform = new Map<string, typeof rows>();
   for (const row of rows) {
     if (row.platform !== "ios" && row.platform !== "android") continue;
+    // An absent version is not a new version.
+    if (typeof row.version !== "string" || row.version.length === 0) continue;
     const list = byPlatform.get(row.platform) ?? [];
     list.push(row);
     byPlatform.set(row.platform, list);
@@ -1062,30 +1070,22 @@ export function releaseMarkers(
   const markers: ReleaseMarker[] = [];
 
   for (const [platform, list] of byPlatform) {
-    const ordered = [...list].sort((a, b) => a.detectedAt.localeCompare(b.detectedAt));
+    const [baseline, ...rest] = [...list].sort((a, b) =>
+      a.detectedAt.localeCompare(b.detectedAt),
+    );
 
-    let previous: string | null = null;
-    let first = true;
+    // Oldest first, so each day keeps its last reading. Map keeps first-insert order.
+    const endOfDay = new Map<string, string>();
+    for (const row of rest) endOfDay.set(row.detectedAt.slice(0, 10), row.version as string);
 
-    for (const row of ordered) {
-      const version = row.version;
-      if (typeof version !== "string" || version.length === 0) continue;
+    // The baseline. We learned the version, we did not watch it change.
+    let previous = baseline.version;
 
-      // The baseline. We learned the version, we did not watch it change.
-      if (first) {
-        previous = version;
-        first = false;
-        continue;
-      }
-
+    for (const [date, version] of endOfDay) {
       if (version !== previous) {
-        markers.push({
-          date: row.detectedAt.slice(0, 10),
-          platform: platform as "ios" | "android",
-          version,
-        });
-        previous = version;
+        markers.push({ date, platform: platform as "ios" | "android", version });
       }
+      previous = version;
     }
   }
 

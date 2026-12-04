@@ -80,6 +80,31 @@ describe("releaseMarkers", () => {
     expect(markers.map((m) => m.version)).toEqual(["2.2.8", "2.2.7"]);
   });
 
+  it("draws one line for a day the store flickered between builds", () => {
+    // Apple's CDN nodes disagree for a few hours while a build rolls out. The
+    // live chart showed "2.3.0, 2.2.9, 2.3.0, 2.2.9, 2.3.0" stacked on one day.
+    const markers = releaseMarkers([
+      row("ios", "2.2.9", "2026-09-20T12:00:00Z"),
+      row("ios", "2.3.0", "2026-09-21T09:00:00Z"),
+      row("ios", "2.2.9", "2026-09-21T10:00:00Z"),
+      row("ios", "2.3.0", "2026-09-21T11:00:00Z"),
+      row("ios", "2.2.9", "2026-09-21T12:00:00Z"),
+      row("ios", "2.3.0", "2026-09-21T13:00:00Z"),
+    ]);
+
+    expect(markers).toEqual([{ date: "2026-09-21", platform: "ios", version: "2.3.0" }]);
+  });
+
+  it("draws nothing for a day that flickered and ended where it started", () => {
+    const markers = releaseMarkers([
+      row("ios", "2.3.8", "2026-11-28T12:00:00Z"),
+      row("ios", "2.3.7", "2026-11-29T09:00:00Z"),
+      row("ios", "2.3.8", "2026-11-29T10:00:00Z"),
+    ]);
+
+    expect(markers).toEqual([]);
+  });
+
   it("skips readings with no version rather than treating one as a change", () => {
     // Play sometimes reports no version at all. An absent version is not a
     // new version, and pairing it with the next real one would invent two.
