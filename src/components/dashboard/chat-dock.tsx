@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUp, X } from "lucide-react";
 
-import AIOrbFace from "@/components/smoothui/ai-orb-face";
+import { EyeTracker } from "@/components/bencho/eye-tracker";
 import type { AIState } from "@/components/smoothui/ai-core";
 import { pageSuggestions } from "@/lib/analyst/page-context";
 import { cn } from "@/lib/utils";
@@ -281,7 +281,7 @@ export function ChatDock() {
           open && "opacity-0 sm:opacity-100",
         )}
       >
-        <AIOrbFace size={38} state={state} gaze={!open} />
+        <EyeTracker size={34} state={state} gaze={!open} />
       </button>
 
       {/* Mobile only: the sheet covers the page, so it needs a way out. */}
@@ -306,7 +306,7 @@ export function ChatDock() {
         )}
       >
         <header className="flex h-16 shrink-0 items-center gap-3 border-b px-5">
-          <AIOrbFace size={26} state={state} gaze={false} />
+          <EyeTracker size={26} state={state} gaze={false} />
           <div className="min-w-0">
             <p className="text-sm font-medium">Analyst</p>
             <p className="text-muted-foreground truncate text-xs">
@@ -390,7 +390,7 @@ export function ChatDock() {
 
           {busy ? (
             <p className="text-muted-foreground mt-6 flex items-center gap-2 text-xs">
-              <AIOrbFace size={20} state="thinking" gaze={false} />
+              <EyeTracker size={20} state="thinking" gaze={false} />
               Reading the data
             </p>
           ) : null}
