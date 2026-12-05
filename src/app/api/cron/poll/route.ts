@@ -9,6 +9,13 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 120;
 
 /**
+ * Jarvis is set aside for now (hidden from the nav on 5 December 2026), so its
+ * morning reminder posts to the team group are paused with it. Reminders stay
+ * in the database; set this back to false to resume posting.
+ */
+const REMINDER_POSTS_PAUSED = true;
+
+/**
  * Frequent poll: chart position, rating, Play installs.
  *
  * Always answers 200 when the run completed, even with failed sources, because
@@ -24,7 +31,7 @@ export const maxDuration = 120;
 export async function GET(request: Request) {
   if (!isAuthorizedCron(request)) return unauthorized();
 
-  const reminders = await postReminders();
+  const reminders = REMINDER_POSTS_PAUSED ? "paused" : await postReminders();
 
   try {
     const summary = await runPoll();
