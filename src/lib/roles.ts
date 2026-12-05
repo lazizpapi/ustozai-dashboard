@@ -120,7 +120,15 @@ export function canSee(role: Role, path: string): boolean {
   return SECTIONS[role].some((item) => within(path, item.href));
 }
 
+/**
+ * Pages taken out of the nav while the company does not need them. They keep
+ * working by URL and keep their access rules; delete a line here to bring the
+ * link back.
+ */
+const HIDDEN_FROM_NAV = new Set(["/jarvis", "/calls"]);
+
 export function navFor(role: Role): NavItem[] {
-  if (role === "ceo") return ALL;
-  return [{ href: "/", label: "Overview" }, ...SECTIONS[role], JARVIS];
+  const items =
+    role === "ceo" ? ALL : [{ href: "/", label: "Overview" }, ...SECTIONS[role], JARVIS];
+  return items.filter((item) => !HIDDEN_FROM_NAV.has(item.href));
 }
