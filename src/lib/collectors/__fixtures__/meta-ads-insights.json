@@ -1,67 +1,422 @@
 {
   "data": [
     {
-      "ad_id": "120230000000000001",
-      "ad_name": "Reel 07 - teacher explains",
-      "adset_id": "120230000000000101",
-      "adset_name": "UZ 18-34 broad",
-      "campaign_id": "120230000000001001",
-      "campaign_name": "App installs - November",
-      "date_start": "2026-11-20",
-      "date_stop": "2026-11-20",
-      "spend": "3.41",
-      "impressions": "5120",
-      "reach": "4380",
-      "clicks": "96",
-      "inline_link_clicks": "71",
+      "ad_id": "120256883011780226",
+      "ad_name": "New App promotion Ad",
+      "adset_id": "120256883011790226",
+      "adset_name": "New App promotion Ad Set",
+      "campaign_id": "120256883011750226",
+      "campaign_name": "New App promotion Campaign - Copy 2",
+      "spend": "13.28",
+      "impressions": "21360",
+      "reach": "16620",
+      "clicks": "223",
+      "inline_link_clicks": "164",
       "actions": [
-        { "action_type": "video_view", "value": "1830" },
-        { "action_type": "link_click", "value": "71" },
-        { "action_type": "mobile_app_install", "value": "9" },
-        { "action_type": "omni_app_install", "value": "11" }
+        {
+          "action_type": "link_click",
+          "value": "164"
+        },
+        {
+          "action_type": "post_reaction",
+          "value": "20"
+        },
+        {
+          "action_type": "app_site_visit",
+          "value": "2"
+        },
+        {
+          "action_type": "omni_landing_page_view",
+          "value": "2"
+        },
+        {
+          "action_type": "omni_app_install",
+          "value": "17"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "2580"
+        },
+        {
+          "action_type": "post_interaction_gross",
+          "value": "27"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "2580"
+        },
+        {
+          "action_type": "post_interaction_net",
+          "value": "27"
+        },
+        {
+          "action_type": "post",
+          "value": "5"
+        },
+        {
+          "action_type": "onsite_conversion.post_save",
+          "value": "2"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_save",
+          "value": "2"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_like",
+          "value": "20"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "91"
+        },
+        {
+          "action_type": "video_view",
+          "value": "2389"
+        },
+        {
+          "action_type": "mobile_app_install",
+          "value": "17"
+        }
       ],
-      "video_thruplay_watched_actions": [{ "action_type": "video_view", "value": "640" }],
-      "video_p25_watched_actions": [{ "action_type": "video_view", "value": "1210" }],
-      "video_p50_watched_actions": [{ "action_type": "video_view", "value": "802" }],
-      "video_p75_watched_actions": [{ "action_type": "video_view", "value": "533" }],
-      "video_p100_watched_actions": [{ "action_type": "video_view", "value": "310" }]
+      "video_thruplay_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "425"
+        }
+      ],
+      "video_p25_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "883"
+        }
+      ],
+      "video_p50_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "482"
+        }
+      ],
+      "video_p75_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "287"
+        }
+      ],
+      "video_p100_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "184"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28"
     },
     {
-      "ad_id": "120230000000000002",
-      "ad_name": "Static - price card",
-      "adset_id": "120230000000000101",
-      "adset_name": "UZ 18-34 broad",
-      "campaign_id": "120230000000001001",
-      "campaign_name": "App installs - November",
-      "date_start": "2026-11-20",
-      "date_stop": "2026-11-20",
-      "spend": "0.87",
-      "impressions": "1402",
-      "reach": "1350",
-      "clicks": "12",
-      "inline_link_clicks": "8"
-    },
-    {
-      "ad_id": "120230000000000001",
-      "ad_name": "Reel 07 - teacher explains",
-      "adset_id": "120230000000000101",
-      "adset_name": "UZ 18-34 broad",
-      "campaign_id": "120230000000001001",
-      "campaign_name": "App installs - November",
-      "date_start": "2026-11-21",
-      "date_stop": "2026-11-21",
-      "spend": "4",
-      "impressions": "6011",
-      "reach": "5022",
-      "clicks": "110",
-      "inline_link_clicks": "80",
+      "ad_id": "120256883011780226",
+      "ad_name": "New App promotion Ad",
+      "adset_id": "120256883011790226",
+      "adset_name": "New App promotion Ad Set",
+      "campaign_id": "120256883011750226",
+      "campaign_name": "New App promotion Campaign - Copy 2",
+      "spend": "1.77",
+      "impressions": "2781",
+      "reach": "2611",
+      "clicks": "32",
+      "inline_link_clicks": "23",
       "actions": [
-        { "action_type": "video_view", "value": "2010" },
-        { "action_type": "mobile_app_install", "value": "7" }
-      ]
+        {
+          "action_type": "link_click",
+          "value": "23"
+        },
+        {
+          "action_type": "post_reaction",
+          "value": "3"
+        },
+        {
+          "action_type": "omni_app_install",
+          "value": "8"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "337"
+        },
+        {
+          "action_type": "post_interaction_gross",
+          "value": "4"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "337"
+        },
+        {
+          "action_type": "post_interaction_net",
+          "value": "4"
+        },
+        {
+          "action_type": "post",
+          "value": "1"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_like",
+          "value": "3"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "15"
+        },
+        {
+          "action_type": "video_view",
+          "value": "310"
+        },
+        {
+          "action_type": "mobile_app_install",
+          "value": "8"
+        }
+      ],
+      "video_thruplay_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "58"
+        }
+      ],
+      "video_p25_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "117"
+        }
+      ],
+      "video_p50_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "67"
+        }
+      ],
+      "video_p75_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "42"
+        }
+      ],
+      "video_p100_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "31"
+        }
+      ],
+      "date_start": "2026-11-29",
+      "date_stop": "2026-11-29"
+    },
+    {
+      "ad_id": "120256883011780226",
+      "ad_name": "New App promotion Ad",
+      "adset_id": "120256883011790226",
+      "adset_name": "New App promotion Ad Set",
+      "campaign_id": "120256883011750226",
+      "campaign_name": "New App promotion Campaign - Copy 2",
+      "spend": "3.99",
+      "impressions": "6152",
+      "reach": "5579",
+      "clicks": "35",
+      "inline_link_clicks": "17",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "17"
+        },
+        {
+          "action_type": "post_reaction",
+          "value": "6"
+        },
+        {
+          "action_type": "omni_app_install",
+          "value": "3"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "790"
+        },
+        {
+          "action_type": "post_interaction_gross",
+          "value": "13"
+        },
+        {
+          "action_type": "comment",
+          "value": "1"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "790"
+        },
+        {
+          "action_type": "post_interaction_net",
+          "value": "13"
+        },
+        {
+          "action_type": "post",
+          "value": "6"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_comment",
+          "value": "1"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_like",
+          "value": "6"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "4"
+        },
+        {
+          "action_type": "video_view",
+          "value": "760"
+        },
+        {
+          "action_type": "mobile_app_install",
+          "value": "3"
+        }
+      ],
+      "video_thruplay_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "115"
+        }
+      ],
+      "video_p25_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "255"
+        }
+      ],
+      "video_p50_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "140"
+        }
+      ],
+      "video_p75_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "70"
+        }
+      ],
+      "video_p100_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "40"
+        }
+      ],
+      "date_start": "2026-11-30",
+      "date_stop": "2026-11-30"
+    },
+    {
+      "ad_id": "120256883011780226",
+      "ad_name": "New App promotion Ad",
+      "adset_id": "120256883011790226",
+      "adset_name": "New App promotion Ad Set",
+      "campaign_id": "120256883011750226",
+      "campaign_name": "New App promotion Campaign - Copy 2",
+      "spend": "2.32",
+      "impressions": "3823",
+      "reach": "3528",
+      "clicks": "26",
+      "inline_link_clicks": "18",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "18"
+        },
+        {
+          "action_type": "post_reaction",
+          "value": "1"
+        },
+        {
+          "action_type": "omni_app_install",
+          "value": "2"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "465"
+        },
+        {
+          "action_type": "post_interaction_gross",
+          "value": "5"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "465"
+        },
+        {
+          "action_type": "post_interaction_net",
+          "value": "5"
+        },
+        {
+          "action_type": "post",
+          "value": "2"
+        },
+        {
+          "action_type": "onsite_conversion.post_save",
+          "value": "2"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_save",
+          "value": "2"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_like",
+          "value": "1"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "3"
+        },
+        {
+          "action_type": "video_view",
+          "value": "442"
+        },
+        {
+          "action_type": "mobile_app_install",
+          "value": "2"
+        }
+      ],
+      "video_thruplay_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "66"
+        }
+      ],
+      "video_p25_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "145"
+        }
+      ],
+      "video_p50_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "80"
+        }
+      ],
+      "video_p75_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "44"
+        }
+      ],
+      "video_p100_watched_actions": [
+        {
+          "action_type": "video_view",
+          "value": "23"
+        }
+      ],
+      "date_start": "2026-12-01",
+      "date_stop": "2026-12-01"
     }
   ],
   "paging": {
-    "cursors": { "before": "MAZDZD", "after": "MgZDZD" }
+    "cursors": {
+      "before": "MAZDZD",
+      "after": "MwZDZD"
+    }
   }
 }

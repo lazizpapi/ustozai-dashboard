@@ -1,10 +1,10 @@
 /**
  * Meta ads parsers.
  *
- * shortcut: these fixtures are built by hand from Meta's documented response
- * shape, not captured from the account. Replace each with a real response
- * (access token stripped from paging.next) the first time the live test runs
- * with a token, and adjust the expected values to match.
+ * The fixtures are real Graph API v26.0 responses from the Ustoz AI ad account,
+ * captured on 2026-12-05 with the access token removed. The breakdown fixtures
+ * keep only 2026-11-28's rows. Cases the account has not produced yet (an ad
+ * with no installs or no video) are small inline rows of the same shape.
  */
 
 import { readFileSync } from "node:fs";
@@ -20,27 +20,42 @@ describe("parseAdInsights", () => {
   it("reads one ad's day: money, reach, clicks and video completion", () => {
     const { days } = parseAdInsights(json("meta-ads-insights.json"));
 
+    expect(days).toHaveLength(4);
     expect(days[0]).toEqual({
-      adId: "120230000000000001",
-      date: "2026-11-20",
-      spend: 3.41,
-      impressions: 5120,
-      reach: 4380,
-      clicks: 96,
-      linkClicks: 71,
-      installs: 11,
-      videoPlays3s: 1830,
-      thruplays: 640,
-      videoP25: 1210,
-      videoP50: 802,
-      videoP75: 533,
-      videoP100: 310,
+      adId: "120256883011780226",
+      date: "2026-11-28",
+      spend: 13.28,
+      impressions: 21360,
+      reach: 16620,
+      clicks: 223,
+      linkClicks: 164,
+      installs: 17,
+      videoPlays3s: 2389,
+      thruplays: 425,
+      videoP25: 883,
+      videoP50: 482,
+      videoP75: 287,
+      videoP100: 184,
     });
   });
 
-  it("counts an image ad's missing installs as zero and its missing video as unknown", () => {
+  it("adds up to the account's spend and installs for the window", () => {
     const { days } = parseAdInsights(json("meta-ads-insights.json"));
-    const still = days[1];
+
+    expect(days.reduce((sum, d) => sum + d.spend, 0)).toBeCloseTo(21.36, 2);
+    expect(days.reduce((sum, d) => sum + d.installs, 0)).toBe(30);
+  });
+
+  it("counts an image ad's missing installs as zero and its missing video as unknown", () => {
+    const row = {
+      ad_id: "1",
+      date_start: "2026-11-28",
+      date_stop: "2026-11-28",
+      spend: "0.87",
+      impressions: "140",
+      actions: [{ action_type: "link_click", value: "3" }],
+    };
+    const [still] = parseAdInsights({ data: [row] }).days;
 
     expect(still.installs).toBe(0);
     expect(still.videoPlays3s).toBeNull();
@@ -48,24 +63,19 @@ describe("parseAdInsights", () => {
     expect(still.spend).toBe(0.87);
   });
 
-  it("takes mobile installs when the broader count is absent, and reads whole-number spend", () => {
-    const { days } = parseAdInsights(json("meta-ads-insights.json"));
-
-    expect(days[2]).toMatchObject({ date: "2026-11-21", spend: 4, installs: 7 });
-  });
-
   it("names each ad and its campaign once, however many days it ran", () => {
     const { ads } = parseAdInsights(json("meta-ads-insights.json"));
 
-    expect(ads).toHaveLength(2);
-    expect(ads[0]).toEqual({
-      adId: "120230000000000001",
-      name: "Reel 07 - teacher explains",
-      adsetId: "120230000000000101",
-      adsetName: "UZ 18-34 broad",
-      campaignId: "120230000000001001",
-      campaignName: "App installs - November",
-    });
+    expect(ads).toEqual([
+      {
+        adId: "120256883011780226",
+        name: "New App promotion Ad",
+        adsetId: "120256883011790226",
+        adsetName: "New App promotion Ad Set",
+        campaignId: "120256883011750226",
+        campaignName: "New App promotion Campaign - Copy 2",
+      },
+    ]);
   });
 
   it("returns nothing for a window with no delivery", () => {
@@ -86,25 +96,24 @@ describe("parseAdInsights", () => {
 });
 
 describe("parseAds", () => {
-  it("reads status and the creative's thumbnail, and admits an ad without one", () => {
+  it("reads every ad, paused and archived ones included, with status and thumbnail", () => {
     const ads = parseAds(json("meta-ads-list.json"));
 
-    expect(ads).toEqual([
-      {
-        adId: "120230000000000001",
-        name: "Reel 07 - teacher explains",
-        status: "ACTIVE",
-        thumbnailUrl: "https://scontent.example/thumb-07.jpg",
-        createdAt: "2026-11-18T05:02:11.000Z",
-      },
-      {
-        adId: "120230000000000002",
-        name: "Static - price card",
-        status: "PAUSED",
-        thumbnailUrl: null,
-        createdAt: "2026-11-19T03:40:00.000Z",
-      },
-    ]);
+    expect(ads).toHaveLength(19);
+    expect(ads[0]).toMatchObject({
+      adId: "120256883011780226",
+      name: "New App promotion Ad",
+      status: "ACTIVE",
+      createdAt: "2026-11-28T05:39:52.000Z",
+    });
+    expect(ads[0].thumbnailUrl).toMatch(/^https:\/\/scontent/);
+    expect(ads.at(-1)).toMatchObject({ status: "ARCHIVED", createdAt: "2026-04-08T09:26:02.000Z" });
+  });
+
+  it("admits an ad without a thumbnail", () => {
+    const [ad] = parseAds({ data: [{ id: "1", name: "Static", effective_status: "PAUSED" }] });
+
+    expect(ad.thumbnailUrl).toBeNull();
   });
 });
 
@@ -112,39 +121,40 @@ describe("parseAdBreakdown", () => {
   it("joins age and gender into one bucket and keeps installs", () => {
     const rows = parseAdBreakdown(json("meta-ads-breakdown-age-gender.json"), "age_gender");
 
-    expect(rows).toEqual([
+    expect(rows).toHaveLength(18);
+    expect(rows.slice(0, 2)).toEqual([
       {
-        date: "2026-11-20",
+        date: "2026-11-28",
         breakdown: "age_gender",
         bucket: "18-24/female",
-        spend: 1.92,
-        impressions: 2804,
-        clicks: 51,
-        installs: 6,
+        spend: 1.35,
+        impressions: 2221,
+        clicks: 11,
+        installs: 0,
       },
       {
-        date: "2026-11-20",
+        date: "2026-11-28",
         breakdown: "age_gender",
-        bucket: "25-34/male",
-        spend: 1.1,
-        impressions: 1990,
-        clicks: 30,
-        installs: 0,
+        bucket: "18-24/male",
+        spend: 5.99,
+        impressions: 12074,
+        clicks: 74,
+        installs: 11,
       },
     ]);
   });
 
   it("names a placement by platform and position", () => {
-    const [row] = parseAdBreakdown(json("meta-ads-breakdown-placement.json"), "placement");
+    const rows = parseAdBreakdown(json("meta-ads-breakdown-placement.json"), "placement");
+    const reels = rows.find((row) => row.bucket === "instagram/instagram_reels");
 
-    expect(row.bucket).toBe("instagram/instagram_reels");
-    expect(row.installs).toBe(8);
+    expect(reels).toMatchObject({ spend: 9.85, installs: 15 });
   });
 
-  it("names a region by itself", () => {
+  it("names a region by itself, and takes mobile installs where Meta sends no broader count", () => {
     const [row] = parseAdBreakdown(json("meta-ads-breakdown-region.json"), "region");
 
-    expect(row.bucket).toBe("Tashkent");
+    expect(row).toMatchObject({ bucket: "Andijan Region", installs: 1 });
   });
 
   it("refuses a row missing the field it was broken down by", () => {

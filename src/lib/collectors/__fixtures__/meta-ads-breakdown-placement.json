@@ -1,10 +1,400 @@
 {
   "data": [
     {
-      "date_start": "2026-11-20", "date_stop": "2026-11-20",
-      "publisher_platform": "instagram", "platform_position": "instagram_reels",
-      "spend": "2.50", "impressions": "3900", "clicks": "70",
-      "actions": [{ "action_type": "mobile_app_install", "value": "8" }]
+      "spend": "0.48",
+      "impressions": "201",
+      "clicks": "72",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "75"
+        },
+        {
+          "action_type": "omni_app_install",
+          "value": "2"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "240"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "240"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "65"
+        },
+        {
+          "action_type": "video_view",
+          "value": "165"
+        },
+        {
+          "action_type": "mobile_app_install",
+          "value": "2"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "publisher_platform": "audience_network",
+      "platform_position": "an_classic"
+    },
+    {
+      "spend": "0.41",
+      "impressions": "109",
+      "clicks": "40",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "45"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "151"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "151"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "26"
+        },
+        {
+          "action_type": "video_view",
+          "value": "106"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "publisher_platform": "audience_network",
+      "platform_position": "rewarded_video"
+    },
+    {
+      "spend": "0.18",
+      "impressions": "151",
+      "clicks": "4",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "5"
+        },
+        {
+          "action_type": "post_reaction",
+          "value": "1"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "41"
+        },
+        {
+          "action_type": "post_interaction_gross",
+          "value": "1"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "41"
+        },
+        {
+          "action_type": "post_interaction_net",
+          "value": "1"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_like",
+          "value": "1"
+        },
+        {
+          "action_type": "video_view",
+          "value": "35"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "publisher_platform": "facebook",
+      "platform_position": "facebook_reels"
+    },
+    {
+      "spend": "0.02",
+      "impressions": "2",
+      "clicks": "1",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "1"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "2"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "2"
+        },
+        {
+          "action_type": "video_view",
+          "value": "1"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "publisher_platform": "facebook",
+      "platform_position": "facebook_stories"
+    },
+    {
+      "spend": "0.08",
+      "impressions": "63",
+      "clicks": "0",
+      "actions": [
+        {
+          "action_type": "post_engagement",
+          "value": "8"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "8"
+        },
+        {
+          "action_type": "video_view",
+          "value": "8"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "publisher_platform": "facebook",
+      "platform_position": "feed"
+    },
+    {
+      "spend": "0",
+      "impressions": "1",
+      "clicks": "0",
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "publisher_platform": "facebook",
+      "platform_position": "instream_video"
+    },
+    {
+      "spend": "1.48",
+      "impressions": "1619",
+      "clicks": "10",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "5"
+        },
+        {
+          "action_type": "post_reaction",
+          "value": "3"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "325"
+        },
+        {
+          "action_type": "post_interaction_gross",
+          "value": "4"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "325"
+        },
+        {
+          "action_type": "post_interaction_net",
+          "value": "4"
+        },
+        {
+          "action_type": "onsite_conversion.post_save",
+          "value": "1"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_save",
+          "value": "1"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_like",
+          "value": "3"
+        },
+        {
+          "action_type": "video_view",
+          "value": "316"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "publisher_platform": "instagram",
+      "platform_position": "feed"
+    },
+    {
+      "spend": "0",
+      "impressions": "26",
+      "clicks": "0",
+      "actions": [
+        {
+          "action_type": "post_engagement",
+          "value": "14"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "14"
+        },
+        {
+          "action_type": "video_view",
+          "value": "14"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "publisher_platform": "instagram",
+      "platform_position": "instagram_explore_grid_home"
+    },
+    {
+      "spend": "9.85",
+      "impressions": "18350",
+      "clicks": "86",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "26"
+        },
+        {
+          "action_type": "post_reaction",
+          "value": "16"
+        },
+        {
+          "action_type": "app_site_visit",
+          "value": "2"
+        },
+        {
+          "action_type": "omni_landing_page_view",
+          "value": "2"
+        },
+        {
+          "action_type": "omni_app_install",
+          "value": "15"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "1741"
+        },
+        {
+          "action_type": "post_interaction_gross",
+          "value": "22"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "1741"
+        },
+        {
+          "action_type": "post_interaction_net",
+          "value": "22"
+        },
+        {
+          "action_type": "post",
+          "value": "5"
+        },
+        {
+          "action_type": "onsite_conversion.post_save",
+          "value": "1"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_save",
+          "value": "1"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_like",
+          "value": "16"
+        },
+        {
+          "action_type": "video_view",
+          "value": "1693"
+        },
+        {
+          "action_type": "mobile_app_install",
+          "value": "15"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "publisher_platform": "instagram",
+      "platform_position": "instagram_reels"
+    },
+    {
+      "spend": "0",
+      "impressions": "18",
+      "clicks": "0",
+      "actions": [
+        {
+          "action_type": "post_engagement",
+          "value": "2"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "2"
+        },
+        {
+          "action_type": "video_view",
+          "value": "2"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "publisher_platform": "instagram",
+      "platform_position": "instagram_search"
+    },
+    {
+      "spend": "0.76",
+      "impressions": "809",
+      "clicks": "10",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "7"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "53"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "53"
+        },
+        {
+          "action_type": "video_view",
+          "value": "46"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "publisher_platform": "instagram",
+      "platform_position": "instagram_stories"
+    },
+    {
+      "spend": "0.02",
+      "impressions": "11",
+      "clicks": "0",
+      "actions": [
+        {
+          "action_type": "post_engagement",
+          "value": "3"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "3"
+        },
+        {
+          "action_type": "video_view",
+          "value": "3"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "publisher_platform": "threads",
+      "platform_position": "threads_feed"
     }
-  ]
+  ],
+  "paging": {
+    "cursors": {
+      "before": "MAZDZD",
+      "after": "NDQZD"
+    }
+  }
 }

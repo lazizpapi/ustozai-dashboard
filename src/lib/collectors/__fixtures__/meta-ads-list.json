@@ -1,19 +1,200 @@
 {
   "data": [
     {
-      "id": "120230000000000001",
-      "name": "Reel 07 - teacher explains",
+      "id": "120256883011780226",
+      "name": "New App promotion Ad",
       "effective_status": "ACTIVE",
-      "created_time": "2026-11-18T10:02:11+0500",
-      "creative": { "id": "120230000000009001", "thumbnail_url": "https://scontent.example/thumb-07.jpg" }
+      "created_time": "2026-11-28T05:39:52+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t15.5256-10/904716838_1152268634077518_5954759733132243994_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=BzkV2kU1ffAQ7kNvwFyjfuz&_nc_oc=AdquRILAP2upOJmeyoCcXrENm3g4qgW5Aw7p5EO5mbkB7Qm4epKOFw0roe4sgqiInL0&_nc_zt=23&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQKJbi-YuyRxPy_MFXZR5DgWhvtcih_KrmksLXMrNfnEoWryPgmL0Jj6c-0A33lddAW8a_fr9CD_lA&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=a7ce7f&_nc_sid=58080a&oh=00_AQUPyvoAntSn8Sis5h0OHhGXmDthVR2OaO3vO3k7ktDKhw&oe=6B199E0B",
+        "id": "2581901042315638"
+      }
     },
     {
-      "id": "120230000000000002",
-      "name": "Static - price card",
-      "effective_status": "PAUSED",
-      "created_time": "2026-11-19T08:40:00+0500",
-      "creative": { "id": "120230000000009002" }
+      "id": "120256106007730226",
+      "name": "New App promotion Ad - Copy 2",
+      "effective_status": "CAMPAIGN_PAUSED",
+      "created_time": "2026-10-14T11:57:21+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t39.30808-1/767101555_122093142717449112_3647230308026741674_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=V7i-6kXLXXcQ7kNvwHFN6qy&_nc_oc=Adqf3bYLkcB1MNkeT5RsrxdlcwQ_y2G0XgYAJ4pEhqr9YDljcEsH6UfC8OAX0e5-PPM&_nc_zt=24&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQLrVlajkBZT7mTIsYq3o4UYvHroYCuKv8lVlJxKkHmoX_ESVbqlPbj8apM6soPfq4QfRKG4vc7cOw&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=68aae3&_nc_sid=58080a&oh=00_AQUdo48xEyIiistvseo6biOHbbzEKUHlx1W5c2zZaig_8g&oe=6B197793",
+        "id": "29154958977433997"
+      }
+    },
+    {
+      "id": "120256106031490226",
+      "name": "New App promotion Ad",
+      "effective_status": "CAMPAIGN_PAUSED",
+      "created_time": "2026-10-14T11:57:21+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t39.30808-1/767101555_122093142717449112_3647230308026741674_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=V7i-6kXLXXcQ7kNvwHFN6qy&_nc_oc=Adqf3bYLkcB1MNkeT5RsrxdlcwQ_y2G0XgYAJ4pEhqr9YDljcEsH6UfC8OAX0e5-PPM&_nc_zt=24&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQID7ZvyL55HtxPRRU7RzqnKlo5fBKByuCOQVeg90eVplAtxaso1OJx3jqMjtxYCGqaDSAiXXToJ3w&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=68aae3&_nc_sid=58080a&oh=00_AQWOS3I55c0TNIQvHqaAf58N4V2Gx9zzo4iDTEiC9h2TXg&oe=6B197793",
+        "id": "1469173971695567"
+      }
+    },
+    {
+      "id": "120256095002850226",
+      "name": "New App promotion Ad",
+      "effective_status": "CAMPAIGN_PAUSED",
+      "created_time": "2026-10-14T11:57:21+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t39.30808-1/767101555_122093142717449112_3647230308026741674_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=V7i-6kXLXXcQ7kNvwHFN6qy&_nc_oc=Adqf3bYLkcB1MNkeT5RsrxdlcwQ_y2G0XgYAJ4pEhqr9YDljcEsH6UfC8OAX0e5-PPM&_nc_zt=24&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQJT515QVV7G1t7yVIdzhiG8U4bFNlCHvfM5HelnJnelX7qUSxkUsW_6pgglEWIJzQQM4ZgoaBHN9w&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=68aae3&_nc_sid=58080a&oh=00_AQWbB0ogkXe2zaYbn_r78W_tvkEEnAU02LHs8JeTDMF0Hg&oe=6B197793",
+        "id": "2396373137834226"
+      }
+    },
+    {
+      "id": "120256105997580226",
+      "name": "New App promotion Ad - Copy 2",
+      "effective_status": "CAMPAIGN_PAUSED",
+      "created_time": "2026-10-14T11:57:21+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t39.30808-1/767101555_122093142717449112_3647230308026741674_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=V7i-6kXLXXcQ7kNvwHFN6qy&_nc_oc=Adqf3bYLkcB1MNkeT5RsrxdlcwQ_y2G0XgYAJ4pEhqr9YDljcEsH6UfC8OAX0e5-PPM&_nc_zt=24&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQJWdABrjpc-jZ_5XiUx8BvJ8SyeG8GAg17v6czDxjPuhWh6WIofXQil8cKPRg6FqgKGdDXwDh6waQ&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=68aae3&_nc_sid=58080a&oh=00_AQXKXjnyNfye6Zf7LJiKICh8M-QrG999YahFUW1jf2NDtw&oe=6B197793",
+        "id": "1462034312697681"
+      }
+    },
+    {
+      "id": "120256106007720226",
+      "name": "New App promotion Ad",
+      "effective_status": "CAMPAIGN_PAUSED",
+      "created_time": "2026-10-14T11:57:21+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t39.30808-1/767101555_122093142717449112_3647230308026741674_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=V7i-6kXLXXcQ7kNvwHFN6qy&_nc_oc=Adqf3bYLkcB1MNkeT5RsrxdlcwQ_y2G0XgYAJ4pEhqr9YDljcEsH6UfC8OAX0e5-PPM&_nc_zt=24&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQKQaZcwrf0HEL1acew68pI959WGoMfavfo56943ybk4yCFGWY7ZxhED4cXAxcMmPkYZV483taNu_A&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=68aae3&_nc_sid=58080a&oh=00_AQXXgt_2ZHAkyj0yaBjplRCOqOCkjlOt4n2FH7iJfL7RCQ&oe=6B197793",
+        "id": "1823498318648267"
+      }
+    },
+    {
+      "id": "120256106002080226",
+      "name": "New App promotion Ad - Copy 2",
+      "effective_status": "CAMPAIGN_PAUSED",
+      "created_time": "2026-10-14T11:57:21+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t39.30808-1/767101555_122093142717449112_3647230308026741674_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=V7i-6kXLXXcQ7kNvwHFN6qy&_nc_oc=Adqf3bYLkcB1MNkeT5RsrxdlcwQ_y2G0XgYAJ4pEhqr9YDljcEsH6UfC8OAX0e5-PPM&_nc_zt=24&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQKwnPmFmVtjwLeTimxHSUGAb8DD9RUdjaBpwjs8PYhwGWEePSZcnRlwtCx3YKInMyjPJimi8jVmZg&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=68aae3&_nc_sid=58080a&oh=00_AQUzfPo3hbf6N-DIxJBM8LTNtw8OOf8BrRmYQi1H0K9Phg&oe=6B197793",
+        "id": "1897430418306468"
+      }
+    },
+    {
+      "id": "120256106031480226",
+      "name": "New App promotion Ad - Copy 2",
+      "effective_status": "CAMPAIGN_PAUSED",
+      "created_time": "2026-10-14T11:57:21+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t39.30808-1/767101555_122093142717449112_3647230308026741674_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=V7i-6kXLXXcQ7kNvwHFN6qy&_nc_oc=Adqf3bYLkcB1MNkeT5RsrxdlcwQ_y2G0XgYAJ4pEhqr9YDljcEsH6UfC8OAX0e5-PPM&_nc_zt=24&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQIKQBPanvzkFR9WY5MHoT2qK4SD29K-HoqiF80JhdyPGkMmCHhxwY2zB0mnsY9zrZV3dGOCEV2tFA&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=68aae3&_nc_sid=58080a&oh=00_AQU9_892VBzwFTvDmUvszjTvGV2qdrO7URPNVzK0rdNzMQ&oe=6B197793",
+        "id": "1142737024980419"
+      }
+    },
+    {
+      "id": "120256106031500226",
+      "name": "New App promotion Ad - Copy 2",
+      "effective_status": "CAMPAIGN_PAUSED",
+      "created_time": "2026-10-14T11:57:21+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t39.30808-1/767101555_122093142717449112_3647230308026741674_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=V7i-6kXLXXcQ7kNvwHFN6qy&_nc_oc=Adqf3bYLkcB1MNkeT5RsrxdlcwQ_y2G0XgYAJ4pEhqr9YDljcEsH6UfC8OAX0e5-PPM&_nc_zt=24&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQI99x7re2Ww1HRG9VbkJqhL2KnRVGWg3mmF23gWn0xdDZf6tMTJUnhKORQaBK4mCOh-rRwUsI3hCA&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=68aae3&_nc_sid=58080a&oh=00_AQU3ju6cakC2r6Z0NMxeyR343MYjRyPGgKd70yHiFXmmMA&oe=6B197793",
+        "id": "1419297653000205"
+      }
+    },
+    {
+      "id": "120256106007740226",
+      "name": "New App promotion Ad - Copy 2",
+      "effective_status": "CAMPAIGN_PAUSED",
+      "created_time": "2026-10-14T11:57:21+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t39.30808-1/767101555_122093142717449112_3647230308026741674_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=V7i-6kXLXXcQ7kNvwHFN6qy&_nc_oc=Adqf3bYLkcB1MNkeT5RsrxdlcwQ_y2G0XgYAJ4pEhqr9YDljcEsH6UfC8OAX0e5-PPM&_nc_zt=24&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQI89T9EqtPqIseiEqkKUJY1BT9UCbEgChKlo1nOsxg9zjRMVmijM_Z5Np5PNvbxY_3aNnWouV4tjA&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=68aae3&_nc_sid=58080a&oh=00_AQV0SgQ9vwvuZvbQMj8sfCxGJa1fL2fxLtuqCcCSbFlQ4w&oe=6B197793",
+        "id": "5653223431570396"
+      }
+    },
+    {
+      "id": "120256106007710226",
+      "name": "New App promotion Ad - Copy",
+      "effective_status": "CAMPAIGN_PAUSED",
+      "created_time": "2026-10-14T11:57:21+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t39.30808-1/767101555_122093142717449112_3647230308026741674_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=V7i-6kXLXXcQ7kNvwHFN6qy&_nc_oc=Adqf3bYLkcB1MNkeT5RsrxdlcwQ_y2G0XgYAJ4pEhqr9YDljcEsH6UfC8OAX0e5-PPM&_nc_zt=24&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQKP_TlOEyztaDAqVWKAKF9pW2aV5JVjg39p0RKi91sa_t15ckha0l351sEFCj-ycZtwKPrRPHoVsA&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=68aae3&_nc_sid=58080a&oh=00_AQVOgFEpcyDZ6uJfOANDGax7A9UX0jaG0vM1_1Rs9j_JMA&oe=6B197793",
+        "id": "1789776175400654"
+      }
+    },
+    {
+      "id": "120256105965580226",
+      "name": "New App promotion Ad - Copy",
+      "effective_status": "CAMPAIGN_PAUSED",
+      "created_time": "2026-10-14T11:57:21+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t39.30808-1/767101555_122093142717449112_3647230308026741674_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=V7i-6kXLXXcQ7kNvwHFN6qy&_nc_oc=Adqf3bYLkcB1MNkeT5RsrxdlcwQ_y2G0XgYAJ4pEhqr9YDljcEsH6UfC8OAX0e5-PPM&_nc_zt=24&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQK6o8CQrgOdjoQgRtgKv5t2pXaGz7i1ahNdRkCjQDwhQ6qi2oETWBB1PiV0l4JakdnyYyTjMl4CzQ&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=68aae3&_nc_sid=58080a&oh=00_AQWANWKY1oqSPzESMlk-XyJ6xlHu2CMvErTp8dV4Rb8phQ&oe=6B197793",
+        "id": "1118377417413746"
+      }
+    },
+    {
+      "id": "120255484930060226",
+      "name": "New App promotion Ad",
+      "effective_status": "CAMPAIGN_PAUSED",
+      "created_time": "2026-09-07T05:46:38+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t15.5256-10/798825066_1041322598533582_2227888741199015549_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=pmbAaHVCE9YQ7kNvwEWt3zK&_nc_oc=Ado7NAOTVGWzUbIJCIeNYg14L2AHwMRqOwOYjV-eiWVNvX4YnrGz_LWLyHRGNF5JU5Y&_nc_zt=23&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQKye7YXKLOCqAC64MkU3avIc05RRXqIUAMJCoXMI7kTwjabf0SIeAKx5GJp3iFXN3KwzB-8koNHuw&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=a7ce7f&_nc_sid=58080a&oh=00_AQXL29WnuTDQVXp9jT6-9_1GScuUaKoTBherU7a30X7_lg&oe=6B19A2D8",
+        "id": "2832841413762638"
+      }
+    },
+    {
+      "id": "120255484915130226",
+      "name": "New App promotion Ad",
+      "effective_status": "CAMPAIGN_PAUSED",
+      "created_time": "2026-09-07T05:43:10+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t15.5256-10/799868177_1571148103858579_7547661727197179605_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=NJ5FfrnIbiYQ7kNvwG7kEox&_nc_oc=AdqPSc288PPusfnSO0_4THBj4wUs4W5_IbfoPyXFgkk5f8JtQeXfpEr2t2ydSInwz0g&_nc_zt=23&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQI1Ir68JstIZCQ3GMYP2zz1AAPwJms6TFhi3H9qeC68_vhC4lz72fuy9w1ed2AV-1KgSYPCApkoNQ&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=a7ce7f&_nc_sid=58080a&oh=00_AQWkvWkGMFOokaGvpN7DOcpqiINqudO7ZbQaTLx86azrWA&oe=6B1991AA",
+        "id": "4561293564143045"
+      }
+    },
+    {
+      "id": "120255428069710226",
+      "name": "New App promotion Ad",
+      "effective_status": "CAMPAIGN_PAUSED",
+      "created_time": "2026-09-04T10:23:58+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t15.5256-10/793924244_1334456982096395_1494319832953502325_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=sIDXHeICovQQ7kNvwERpzT-&_nc_oc=AdqxIBsy_yxECB1mbuOcCYbWoTbJS8lqD-U0SSsXYhLNbQzzO1VUhUoutHQY4-ls84s&_nc_zt=23&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQL8sfyt7T84jhRmTVWJLiz9aep-hcsSNe9FLMJ5LTY7QLRRmVOjZ-yqw8jBxFpml7tVg63172hSFA&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=a7ce7f&_nc_sid=58080a&oh=00_AQUVkEgdrtbMRcfVNLHC8iPi2Awnc1fgFP18OD-CRFP5XQ&oe=6B19945A",
+        "id": "1422622873064661"
+      }
+    },
+    {
+      "id": "120255331719220226",
+      "name": "New App promotion Ad",
+      "effective_status": "CAMPAIGN_PAUSED",
+      "created_time": "2026-08-28T15:37:37+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-1.fna.fbcdn.net/v/t15.5256-10/789388307_1604023021234715_8358202531256873566_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=r6FJVp0H9mAQ7kNvwFEwxPv&_nc_oc=AdrmVgPHB_K_TaDXR3ZIS27T58aUH9ZbtR1jxh8HQEfkODq41uyV1D_1BNSH2Y0TbhQ&_nc_zt=23&_nc_ht=scontent.ftas9-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQJ-kTnE_c4TPuLDrWSqSF-ILpVQ_nJ5X9OPVPafctLg95_GqSQ5AJhNxn9Ix62gsNrlezJ9ndKXRg&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=a7ce7f&_nc_sid=58080a&oh=00_AQVjwIk31FnajWr8DO-yIMQmQfY3yqTgwjRcKexHutXSAQ&oe=6B198A12",
+        "id": "2462092304320247"
+      }
+    },
+    {
+      "id": "120247271379940226",
+      "name": "New Engagement Ad - Copy 2",
+      "effective_status": "ARCHIVED",
+      "created_time": "2026-04-08T09:26:02+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-1.fna.fbcdn.net/v/t15.5256-10/668085269_2057808678131876_2016445331377438996_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=euThD9fVVzsQ7kNvwE9hY_v&_nc_oc=AdoV2ZQyKcsaGrfgfQcxK7D1uN2nPo-NzfK7NmYqXakJFoZSRcOoGheWhgbSrNO91BI&_nc_zt=23&_nc_ht=scontent.ftas9-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQJcF4ckvODyYYBlP6yUDzQaue0bSrFnNSd_idci1IDevXjjCdVUYZTIYlE8KSvy1x9ISjiShTry8Q&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=a7ce7f&_nc_sid=58080a&oh=00_AQVy9nleUS3ocV8jT-22RnraFh8S-w2LXFLhwQFL3ugxoA&oe=6B1987C2",
+        "id": "945716634857536"
+      }
+    },
+    {
+      "id": "120247271361390226",
+      "name": "New Engagement Ad - Copy",
+      "effective_status": "ARCHIVED",
+      "created_time": "2026-04-08T09:26:02+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t15.5256-10/668659091_2543306666088765_2490927886206328066_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=0ul9Hk9RAJ0Q7kNvwFgpPOw&_nc_oc=Adq3E5-vt4rkXtuwzjEA0aY4G_jZc1QeAhKb5BhWyEda0c5UOR2tlOyffVOIamuG67o&_nc_zt=23&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQKTVYr7yKYBuFu-8bXcL-RjF4T7vIp3Yaj_bSr-StU6LVxlgLcKfUuL4l1Muc4ks1d4ETUjwqfX2Q&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=a7ce7f&_nc_sid=58080a&oh=00_AQVEJRuyVSl9FAT5fSVZ3O5aDtFLGC24FySF2KQqHs-k0A&oe=6B197E8E",
+        "id": "963677966115207"
+      }
+    },
+    {
+      "id": "120247270675350226",
+      "name": "New Engagement Ad",
+      "effective_status": "ARCHIVED",
+      "created_time": "2026-04-08T09:26:02+0000",
+      "creative": {
+        "thumbnail_url": "https://scontent.ftas9-2.fna.fbcdn.net/v/t15.5256-10/668565833_1260359906208206_7430185456143931775_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=XFnjBsk3vEEQ7kNvwFzsY84&_nc_oc=Adphoqdd9vAAv4hxhmYsAGCzAvhwdmAWyVQxiQvy7nnemBXqfHkS1Jacv3sFOZU1KSg&_nc_zt=23&_nc_ht=scontent.ftas9-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=NZ_LfTyBb7JM7XD5WiDqaQ&_nc_tpa=Q5bMBQI6LRTptwiM6CVVt9v0z9szvv4WRm2KdrXkg7LRI5Y44nI1pgD-cJbJ-uUohZ8Kp5QXdOuV84q5gA&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=a7ce7f&_nc_sid=58080a&oh=00_AQXr7XUmN_EAeUUkySzwwONvMDmdIk5G1ekTzh30oZrstw&oe=6B19AB23",
+        "id": "2773373986338577"
+      }
     }
   ],
-  "paging": { "cursors": { "before": "QVFI", "after": "QVFJ" } }
+  "paging": {
+    "cursors": {
+      "before": "QVFIVFlDcGdyY09TckNhVEUtbzQzWUxTeVRyQTZA5UXRSTVd0Ul9BRFZAiWGY4bC1GWXlJMVhyVUNtTXRYMTkzVVpPQ0l4R2h2UVhFb0RKT0VkazBicnBSeVln",
+      "after": "QVFIVHNISTZA0SFFPVDIxb0RDNy14NUtxOGRYSHROc2poOWJFY1MtMzdBeFBoVkZA4TGlqNGRfMk0tSEJyVkVOdjBSdURUc3NXc1RuSkRPSXQ5bmpHVjNfcEZAn"
+    }
+  }
 }

@@ -1,15 +1,636 @@
 {
   "data": [
     {
-      "date_start": "2026-11-20", "date_stop": "2026-11-20",
-      "age": "18-24", "gender": "female",
-      "spend": "1.92", "impressions": "2804", "clicks": "51",
-      "actions": [{ "action_type": "omni_app_install", "value": "6" }]
+      "spend": "1.35",
+      "impressions": "2221",
+      "clicks": "11",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "5"
+        },
+        {
+          "action_type": "post_reaction",
+          "value": "5"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "226"
+        },
+        {
+          "action_type": "post_interaction_gross",
+          "value": "5"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "226"
+        },
+        {
+          "action_type": "post_interaction_net",
+          "value": "5"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_like",
+          "value": "5"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "4"
+        },
+        {
+          "action_type": "video_view",
+          "value": "216"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "18-24",
+      "gender": "female"
     },
     {
-      "date_start": "2026-11-20", "date_stop": "2026-11-20",
-      "age": "25-34", "gender": "male",
-      "spend": "1.10", "impressions": "1990", "clicks": "30"
+      "spend": "5.99",
+      "impressions": "12074",
+      "clicks": "74",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "38"
+        },
+        {
+          "action_type": "post_reaction",
+          "value": "8"
+        },
+        {
+          "action_type": "omni_app_install",
+          "value": "11"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "1082"
+        },
+        {
+          "action_type": "post_interaction_gross",
+          "value": "11"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "1082"
+        },
+        {
+          "action_type": "post_interaction_net",
+          "value": "11"
+        },
+        {
+          "action_type": "post",
+          "value": "2"
+        },
+        {
+          "action_type": "onsite_conversion.post_save",
+          "value": "1"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_save",
+          "value": "1"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_like",
+          "value": "8"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "8"
+        },
+        {
+          "action_type": "video_view",
+          "value": "1033"
+        },
+        {
+          "action_type": "mobile_app_install",
+          "value": "11"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "18-24",
+      "gender": "male"
+    },
+    {
+      "spend": "0.01",
+      "impressions": "38",
+      "clicks": "0",
+      "actions": [
+        {
+          "action_type": "post_engagement",
+          "value": "1"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "1"
+        },
+        {
+          "action_type": "video_view",
+          "value": "1"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "18-24",
+      "gender": "unknown"
+    },
+    {
+      "spend": "0.95",
+      "impressions": "815",
+      "clicks": "9",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "9"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "135"
+        },
+        {
+          "action_type": "post_interaction_gross",
+          "value": "1"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "135"
+        },
+        {
+          "action_type": "post_interaction_net",
+          "value": "1"
+        },
+        {
+          "action_type": "onsite_conversion.post_save",
+          "value": "1"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_save",
+          "value": "1"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "6"
+        },
+        {
+          "action_type": "video_view",
+          "value": "125"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "25-34",
+      "gender": "female"
+    },
+    {
+      "spend": "3.08",
+      "impressions": "4417",
+      "clicks": "52",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "38"
+        },
+        {
+          "action_type": "post_reaction",
+          "value": "5"
+        },
+        {
+          "action_type": "app_site_visit",
+          "value": "2"
+        },
+        {
+          "action_type": "omni_landing_page_view",
+          "value": "2"
+        },
+        {
+          "action_type": "omni_app_install",
+          "value": "4"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "620"
+        },
+        {
+          "action_type": "post_interaction_gross",
+          "value": "7"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "620"
+        },
+        {
+          "action_type": "post_interaction_net",
+          "value": "7"
+        },
+        {
+          "action_type": "post",
+          "value": "2"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_like",
+          "value": "5"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "20"
+        },
+        {
+          "action_type": "video_view",
+          "value": "575"
+        },
+        {
+          "action_type": "mobile_app_install",
+          "value": "4"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "25-34",
+      "gender": "male"
+    },
+    {
+      "spend": "0",
+      "impressions": "9",
+      "clicks": "0",
+      "actions": [
+        {
+          "action_type": "post_engagement",
+          "value": "1"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "1"
+        },
+        {
+          "action_type": "video_view",
+          "value": "1"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "25-34",
+      "gender": "unknown"
+    },
+    {
+      "spend": "0.43",
+      "impressions": "307",
+      "clicks": "13",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "13"
+        },
+        {
+          "action_type": "post_reaction",
+          "value": "1"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "100"
+        },
+        {
+          "action_type": "post_interaction_gross",
+          "value": "1"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "100"
+        },
+        {
+          "action_type": "post_interaction_net",
+          "value": "1"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_like",
+          "value": "1"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "12"
+        },
+        {
+          "action_type": "video_view",
+          "value": "86"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "35-44",
+      "gender": "female"
+    },
+    {
+      "spend": "0.71",
+      "impressions": "843",
+      "clicks": "20",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "18"
+        },
+        {
+          "action_type": "post_reaction",
+          "value": "1"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "194"
+        },
+        {
+          "action_type": "post_interaction_gross",
+          "value": "2"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "194"
+        },
+        {
+          "action_type": "post_interaction_net",
+          "value": "2"
+        },
+        {
+          "action_type": "post",
+          "value": "1"
+        },
+        {
+          "action_type": "onsite_conversion.post_net_like",
+          "value": "1"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "11"
+        },
+        {
+          "action_type": "video_view",
+          "value": "174"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "35-44",
+      "gender": "male"
+    },
+    {
+      "spend": "0",
+      "impressions": "6",
+      "clicks": "0",
+      "actions": [
+        {
+          "action_type": "post_engagement",
+          "value": "1"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "1"
+        },
+        {
+          "action_type": "video_view",
+          "value": "1"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "35-44",
+      "gender": "unknown"
+    },
+    {
+      "spend": "0.2",
+      "impressions": "113",
+      "clicks": "10",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "11"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "44"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "44"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "6"
+        },
+        {
+          "action_type": "video_view",
+          "value": "33"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "45-54",
+      "gender": "female"
+    },
+    {
+      "spend": "0.3",
+      "impressions": "295",
+      "clicks": "21",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "19"
+        },
+        {
+          "action_type": "omni_app_install",
+          "value": "2"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "101"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "101"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "13"
+        },
+        {
+          "action_type": "video_view",
+          "value": "82"
+        },
+        {
+          "action_type": "mobile_app_install",
+          "value": "2"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "45-54",
+      "gender": "male"
+    },
+    {
+      "spend": "0",
+      "impressions": "1",
+      "clicks": "0",
+      "actions": [
+        {
+          "action_type": "post_engagement",
+          "value": "1"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "1"
+        },
+        {
+          "action_type": "video_view",
+          "value": "1"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "45-54",
+      "gender": "unknown"
+    },
+    {
+      "spend": "0.06",
+      "impressions": "28",
+      "clicks": "5",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "5"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "26"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "26"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "5"
+        },
+        {
+          "action_type": "video_view",
+          "value": "21"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "55-64",
+      "gender": "female"
+    },
+    {
+      "spend": "0.05",
+      "impressions": "72",
+      "clicks": "1",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "1"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "14"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "14"
+        },
+        {
+          "action_type": "video_view",
+          "value": "13"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "55-64",
+      "gender": "male"
+    },
+    {
+      "spend": "0",
+      "impressions": "1",
+      "clicks": "0",
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "55-64",
+      "gender": "unknown"
+    },
+    {
+      "spend": "0.03",
+      "impressions": "16",
+      "clicks": "1",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "1"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "6"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "6"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "1"
+        },
+        {
+          "action_type": "video_view",
+          "value": "5"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "65+",
+      "gender": "female"
+    },
+    {
+      "spend": "0.12",
+      "impressions": "103",
+      "clicks": "6",
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": "6"
+        },
+        {
+          "action_type": "post_engagement",
+          "value": "28"
+        },
+        {
+          "action_type": "page_engagement",
+          "value": "28"
+        },
+        {
+          "action_type": "app_store_visit",
+          "value": "5"
+        },
+        {
+          "action_type": "video_view",
+          "value": "22"
+        }
+      ],
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "65+",
+      "gender": "male"
+    },
+    {
+      "spend": "0",
+      "impressions": "1",
+      "clicks": "0",
+      "date_start": "2026-11-28",
+      "date_stop": "2026-11-28",
+      "age": "65+",
+      "gender": "unknown"
     }
-  ]
+  ],
+  "paging": {
+    "cursors": {
+      "before": "MAZDZD",
+      "after": "NjEZD"
+    }
+  }
 }
