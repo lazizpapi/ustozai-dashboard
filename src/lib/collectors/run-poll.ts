@@ -45,6 +45,14 @@ import { instagramToken } from "@/lib/db/tokens";
 import type { ChartApp, ChartRank, MetricSnapshot, Review } from "./types";
 
 /**
+ * The "Collector stopped / Collecting again" posts to the Telegram group are
+ * switched off at the CEO's request (14 December 2026). Failures are still
+ * recorded, shown on the IT panel and listed in the daily digest. Set to false
+ * to post them again.
+ */
+const COLLECTOR_ALERTS_PAUSED = true;
+
+/**
  * The frequent poll: chart position, rating, and Play installs.
  *
  * Runs every few hours. Anything faster is wasted, because Apple refreshes its
@@ -388,7 +396,7 @@ export async function runPoll(): Promise<PollSummary> {
    */
   const before = await collectorHealth();
   await recordRuns(all);
-  await notifyStatusChanges(before, all);
+  if (!COLLECTOR_ALERTS_PAUSED) await notifyStatusChanges(before, all);
 
   return {
     capturedAt,
