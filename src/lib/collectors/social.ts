@@ -233,17 +233,32 @@ export function parseCompactCount(raw: string): number | null {
  */
 export function parseYoutubeSubscribers(html: string, handle: string): SocialSnapshot {
   const patterns = [
-    // Current channel header shape, verified against the live page.
+    // August 2026 header shape.
     /"metadataParts":\[\{"text":\{"content":"([\d.,]+[KMB]?) subscribers"/,
     // Older shapes, still served to some clients.
     /"subscriberCountText":\{"accessibility":\{"accessibilityData":\{"label":"([\d.,]+[KMB]?) (?:million |thousand )?subscribers"/,
     /"subscriberCountText":\{"simpleText":"([\d.,]+[KMB]?) subscribers"/,
   ];
 
+  /*
+   * December 2026 header: the visible text fuses count and video total
+   * ("185K613"), so only its accessibility label carries the count alone:
+   * "185 thousand subscribers, 613 videos". Suggested channels use "label",
+   * not "accessibilityLabel", which keeps their counts out.
+   */
+  const spelled = html.match(
+    /"accessibilityLabel":"([\d.,]+)(?: (thousand|million|billion))? subscribers/,
+  );
+  const units: Record<string, string> = { thousand: "K", million: "M", billion: "B" };
+  const candidates = spelled ? [`${spelled[1]}${units[spelled[2] ?? ""] ?? ""}`] : [];
+
   for (const pattern of patterns) {
     const match = html.match(pattern);
-    if (!match) continue;
-    const followers = parseCompactCount(match[1]);
+    if (match) candidates.push(match[1]);
+  }
+
+  for (const raw of candidates) {
+    const followers = parseCompactCount(raw);
     if (followers !== null && followers > 0) {
       // YouTube rounds to three significant figures everywhere, official API
       // included, so this is as precise as the number gets.

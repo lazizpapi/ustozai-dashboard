@@ -157,6 +157,16 @@ describe("parseYoutubeSubscribers", () => {
     expect(parseYoutubeSubscribers(page, "UstozAI").isExact).toBe(false);
   });
 
+  it("reads the December 2026 header, where the count and video total share one text", () => {
+    // Live page, trimmed. The visible header text is now "185K613" (count,
+    // icon, video total); only the accessibility label states the count
+    // alone. A suggested channel's "8.53 thousand subscribers" comes first.
+    const december = read("youtube-channel-2026-12.html");
+
+    expect(december).toContain("8.53 thousand subscribers");
+    expect(parseYoutubeSubscribers(december, "UstozAI").followers).toBe(185_000);
+  });
+
   it("throws when the page shape changes rather than guessing", () => {
     expect(() => parseYoutubeSubscribers("<html>nothing here</html>", "UstozAI")).toThrow(
       /page shape likely changed/,
